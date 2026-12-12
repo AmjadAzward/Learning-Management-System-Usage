@@ -1,4 +1,4 @@
-# LMS-Usage-
+# LMS-Usage
 
 A Statistical research on LMS (Learning Management System) usage.
 
