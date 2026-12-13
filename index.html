@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LMS Insights | NIBM student survey</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <img src="assets/icon.svg" width="34" alt="" />LMS Insights
+        <a href="#resources"
+          ><svg aria-hidden="true">
+            <use href="assets/icons.svg#folder-open" />
+          </svg>
+          Research files</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div>
+          <small>NIBM &nbsp; / &nbsp; STUDENT SURVEY</small>
+          <h1>LMS usage overview</h1>
+        </div>
+        <select aria-label="Filter by course">
+          <option value="">All courses</option>
+          <option>Certificate</option>
+          <option>Diploma</option>
+          <option>HND</option>
+          <option>Degree</option>
+        </select>
+      </section>
+      <div id="results" aria-live="polite"></div>
+      <section id="resources">
+        <h2>Research files</h2>
+        <span>Group 14</span>
+      </section>
+      <div class="grid" id="files"></div>
+      <footer>
+        Source &nbsp;·&nbsp; NIBM Learning Management System survey, Sheet1
+        &nbsp;·&nbsp; Self-reported responses
+      </footer>
+    </main>
+    <script src="assets/data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

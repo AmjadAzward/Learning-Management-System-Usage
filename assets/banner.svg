@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250">
+<defs><linearGradient id="bg"><stop stop-color="#111a35"/><stop offset="1" stop-color="#392d88"/></linearGradient></defs>
+<rect width="1120" height="250" rx="24" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif"><text x="60" y="65" fill="#55e2be" letter-spacing="4" font-size="17" font-weight="bold">NIBM  /  GROUP 14</text>
+<text x="58" y="140" fill="white" font-size="65" font-weight="bold">LMS Insights</text>
+<text x="60" y="190" fill="#dddafa" font-size="24">How students use the learning management system</text></g>
+<path stroke="#8f80ff" stroke-width="36" stroke-linecap="round" d="M760 190v-35m58 35V88m58 102V88m58 102V99m58 91v-35m58 35v-23"/>
+<path stroke="#55e2be" stroke-width="7" fill="none" stroke-linejoin="round" d="M730 116l88-74h58l58 11 58 62 79 21"/>
+</svg>

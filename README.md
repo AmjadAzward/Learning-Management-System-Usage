@@ -1,97 +1,74 @@
-# LMS-Usage
+<div align="center">
 
-A Statistical research on LMS (Learning Management System) usage.
+![LMS Insights banner](assets/banner.svg)
 
-##  Dataset
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-151C36?style=for-the-badge&logo=vercel)](https://lms-usage-research.vercel.app)
+![Responses](https://img.shields.io/badge/Survey-40_students-6454EB?style=for-the-badge)
+![Excel](https://img.shields.io/badge/Excel-Research_data-13866E?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 
-The Excel document used to analyze the collected data is available in repository
+**Explore how 40 NIBM students use their learning management system.**
 
-#  Statistical Analysis in Excel
+[Live dashboard](https://lms-usage-research.vercel.app) | [Findings](#findings) | [Research files](#research-files) | [Excel guide](Excel-guide.md) | [Quick start](#quick-start) | [Deployment](#deployment)
 
-This section explains how to perform **Descriptive Statistics**, **Correlation**, **Regression**, and **T-Test** using **Microsoft Excel** with the **Data Analysis ToolPak**.
-
----
-
-##  1. Enable Data Analysis ToolPak
-
-1. Go to **File** → **Options**
-2. Select **Add-ins**
-3. At the bottom, next to **Manage: Excel Add-ins**, click **Go**
-4. Check the box for **Analysis ToolPak**
-5. Click **OK**
-
-> You will now see **Data Analysis** under the **Data** tab.
+</div>
 
 ---
 
-##  2. Descriptive Statistics
+## Findings
 
-**Purpose:** Summarize data with mean, median, mode, standard deviation, etc.
+Students reported **4.25 logins per week** and an average session length of **17.25 minutes**. Two and four logins were equally common, with 11 respondents each.
 
-**Steps:**
-1. Go to the **Data** tab → Click **Data Analysis**
-2. Choose **Descriptive Statistics** → Click **OK**
-3. Set:
-   - Input Range (e.g., `A1:A50`)
-   - Check **Labels in First Row** (if applicable)
-   - Check **Summary Statistics**
-4. Select output location → Click **OK**
+[![Dashboard showing all courses](assets/dashboard.png)](https://lms-usage-research.vercel.app)
 
----
+Choose Certificate, Diploma, HND or Degree to recalculate every metric and chart for that course.
 
-##  3. Correlation
+| Device | Respondents | Share |
+| :--- | ---: | ---: |
+| Laptop | 33 | 82.5% |
+| Mobile phone | 30 | 75% |
+| Tablet | 5 | 12.5% |
 
-**Purpose:** Measure the strength and direction of the linear relationship between two variables.
+> [!NOTE]
+> Students could select several devices. Each percentage uses the number of respondents in the selected group as its denominator.
 
-**Steps:**
-1. Click **Data Analysis** → Select **Correlation**
-2. Set:
-   - Input Range (e.g., `A1:B50`)
-   - Check **Labels in First Row**
-   - Grouped by: **Columns**
-3. Select output location → Click **OK**
+## Research files
 
-**Interpretation:**
-- `+1` = perfect positive correlation  
-- `-1` = perfect negative correlation  
-- `0` = no correlation
+| Resource | Contents |
+| :--- | :--- |
+| [Questionnaire](Research%20on%20LMS%20Usage/Quesionnaire.pdf) | Original survey questions |
+| [Workbook](Research%20on%20LMS%20Usage/Statistics%20Excel%20Sheet.xlsx) | Responses and statistical analyses |
+| [Group 14 report](Research%20on%20LMS%20Usage/Report%20Group%2014.pdf) | Research methods and findings |
+| [Presentation](Research%20on%20LMS%20Usage/Slide.pptx) | Study slides |
 
----
+## How it works
 
-##  4. Regression
+```mermaid
+flowchart LR
+    A[Excel Sheet1] -->|Static extract| B[assets/data.js]
+    B --> C[app.js]
+    D[Course selection] --> C
+    C --> E[Metrics and charts]
+    style A fill:#55e2be,color:#151c36
+    style E fill:#6454eb,color:#fff
+```
 
-**Purpose:** Analyze how a dependent variable is affected by one or more independent variables.
+The dashboard uses questions 4, 5, 6, 11 and 8 from Sheet1. Each row in `assets/data.js` records course, weekly logins, session minutes, interface satisfaction and three device flags. Device matching ignores capitalization and treats “Tbale” as tablet.
 
-**Steps:**
-1. Click **Data Analysis** → Select **Regression**
-2. Set:
-   - Input Y Range = Dependent variable (e.g., `B1:B50`)
-   - Input X Range = Independent variable(s) (e.g., `A1:A50`)
-   - Check **Labels** if headers are included
-3. Optional: Enable **Line Fit Plots**, set **Confidence Level**
-4. Select output range → Click **OK**
+> [!TIP]
+> When changing the workbook, refresh the static extract, screenshot and findings together. The [Excel guide](Excel-guide.md) covers descriptive statistics, correlation, regression and t-tests.
 
-**Key Outputs:**
-- **R Square (R²)**: Goodness of fit
-- **P-values**: Check if independent variables are significant
-- **Coefficients**: Impact of each variable
+## Quick start
 
----
+Run this command from the repository root and open [localhost:8000](http://localhost:8000).
 
-##  5. T-Test
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-**Purpose:** Compare the means of two groups to see if they are statistically different.
+## Deployment
 
-**Steps:**
-1. Click **Data Analysis** → Choose:
-   - **t-Test: Two-Sample Assuming Equal Variances**  
-   - or **t-Test: Two-Sample Assuming Unequal Variances**
-2. Set:
-   - Variable 1 Range (e.g., `A1:A50`)
-   - Variable 2 Range (e.g., `B1:B50`)
-   - Check **Labels**
-3. Select output location → Click **OK**
+Vercel serves the repository root as a static site. The connected GitHub repository deploys changes from `main`. No build command or environment variables are required.
 
-**Interpretation:**
-- **P-value < 0.05** → Significant difference
-- **P-value ≥ 0.05** → No significant difference
+The page uses `index.html`, `style.css` and `app.js`. The browser tab uses [icon.svg](assets/icon.svg). Interface icons come from [Lucide](assets/Lucide-LICENSE.txt).
